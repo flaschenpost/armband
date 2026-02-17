@@ -40,12 +40,15 @@ def find_frac(x, limit):
             break
     return valid
 
-x = 0.007
-fac=1.0177
-steps=255
+# x = 0.007
+# fac=1.0177
+# steps=255
 #    if(step > 195 and step<217):
 #        x=x*fac
 step=1
+x = 0.01
+fac=1.067
+steps=64
 
 anlist = [0]
 auslist = [steps]
@@ -54,20 +57,23 @@ while step<steps-1:
         print("Error, x > 1!",x)
         exit(1)
 
-    anlist.append(math.floor(steps*x))
-    auslist.append(math.ceil(steps - steps*x))
+    # anlist.append(math.floor(steps*x))
+    # auslist.append(math.ceil(steps - steps*x))
     
     print("step=", step, " x=",x)
-    # valid=find_frac(x/(1-x), 255)
-    # print("step=", step, " x=",x, " frac=", valid)
-    # anlist.append(valid[1])
-    # auslist.append(valid[0])
+    valid=find_frac(x, 255)
+    print("step=", step, " x=",x, " frac=", valid)
+    while(valid[0] < 25 and valid[1] < 25):
+        valid[0] *= 10
+        valid[1] *= 10
+    anlist.append(valid[1])
+    auslist.append(valid[0]-valid[1])
 
     x=x*fac
     if(step <10 ):
         x=x*fac
-    if(step <20 ):
-        x=x*fac
+    # if(step <20 ):
+    #     x=x*fac
     step=step+1
     """
     print("frac=",valid)
@@ -88,5 +94,5 @@ anlist.append(steps)
 
 print("   //", len(auslist))
 print("   // quot:", [an / (an+aus) for aus, an in zip(auslist,anlist)])
-print("uint8_t auslist[RESOLUTION] = {",", ".join([str(x) for x in auslist]),"};")
 print("uint8_t anlist[RESOLUTION] = {",", ".join([str(x) for x in anlist]),"};")
+print("uint8_t auslist[RESOLUTION] = {",", ".join([str(x) for x in auslist]),"};")
