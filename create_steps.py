@@ -33,31 +33,60 @@ def find_frac(x, limit):
         kett=to_ketten(x, i)
 
         frac=to_frac(kett)
-        if frac[0] + frac[1] < limit:
+        if frac[0]  < limit and frac[1] < limit:
             valid = frac
         else:
             # print("invalid=",frac)
             break
     return valid
 
-x = 0.029
-fac=1.12
+x = 0.007
+fac=1.0177
+steps=255
+#    if(step > 195 and step<217):
+#        x=x*fac
 step=1
 
-auslist = []
-anlist = []
-while step<=64:
-    valid=find_frac(x, 255)
-    print("step=", step, " x=",x, " frac=", valid)
-    auslist.append(valid[0])
-    anlist.append(valid[1])
-    # print("frac=",valid)
-    # print("zahl = ", valid[1]/valid[0])
-    # print("diff = ", x - valid[1]/valid[0])
-    step=step+1
+anlist = [0]
+auslist = [steps]
+while step<steps-1:
+    if(x >= 1):
+        print("Error, x > 1!",x)
+        exit(1)
+
+    anlist.append(math.floor(steps*x))
+    auslist.append(math.ceil(steps - steps*x))
+    
+    print("step=", step, " x=",x)
+    # valid=find_frac(x/(1-x), 255)
+    # print("step=", step, " x=",x, " frac=", valid)
+    # anlist.append(valid[1])
+    # auslist.append(valid[0])
+
     x=x*fac
+    if(step <10 ):
+        x=x*fac
+    if(step <20 ):
+        x=x*fac
+    step=step+1
+    """
+    print("frac=",valid)
+    print("zahl = ", valid[1]/valid[0])
+    print("diff = ", x - valid[1]/valid[0])
+    step=step+1
+    if(step > 70):
+        x=x*fac
+    if(step > 180):
+        x=x*fac
+    if(step > 210):
+        x=x*fac
+        """
+
+auslist.append(0)
+anlist.append(steps)
 
 
-print("auslist = ", auslist)
-print("anlist = ", anlist)
-print("quot:", [an / (an+aus) for aus, an in zip(auslist,anlist)])
+print("   //", len(auslist))
+print("   // quot:", [an / (an+aus) for aus, an in zip(auslist,anlist)])
+print("uint8_t auslist[RESOLUTION] = {",", ".join([str(x) for x in auslist]),"};")
+print("uint8_t anlist[RESOLUTION] = {",", ".join([str(x) for x in anlist]),"};")
