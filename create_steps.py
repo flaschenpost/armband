@@ -1,5 +1,4 @@
 import math
-val = 0.05
 
 z=[]
 n=[]
@@ -46,9 +45,12 @@ def find_frac(x, limit):
 #    if(step > 195 and step<217):
 #        x=x*fac
 step=1
-x = 0.01
-fac=1.067
-steps=64
+#x = 0.01
+#fac=1.067
+#steps=64
+x=0.008
+fac=1.0366
+steps=128
 
 anlist = [0]
 auslist = [steps]
@@ -63,7 +65,7 @@ while step<steps-1:
     print("step=", step, " x=",x)
     valid=find_frac(x, 255)
     print("step=", step, " x=",x, " frac=", valid)
-    while(valid[0] < 25 and valid[1] < 25):
+    while(valid[0] <= 25 and valid[1] <= 25):
         valid[0] *= 10
         valid[1] *= 10
     anlist.append(valid[1])
